@@ -6,10 +6,10 @@ export interface Car {
   type: string;
   img: string;
   description: string;
-  fuelConsumption: number;
+  fuelConsumption: string;
   engine: string;
   features: string[];
-  rentalPrice: number;
+  rentalPrice: string;
   rentalCompany: string;
   location: {
     country: string;
@@ -20,13 +20,28 @@ export interface Car {
   mileage: number;
 }
 
-export interface CarFilters {
+export interface CarsParams {
   brand?: string;
-  price?: number;
-  mileageFrom?: number;
-  mileageTo?: number;
+  rentalPrice?: number;
+  minMileage?: number;
+  maxMileage?: number;
   page?: number;
   limit?: number;
+}
+
+export interface CarsResponse {
+  cars: Car[];
+  totalCars: number;
+  page: number;
+  totalPages: number;
+}
+
+export interface FiltersResponse {
+  brands: string[];
+  price: {
+    min: number;
+    max: number;
+  };
 }
 
 export interface BookingRequest {
