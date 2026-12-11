@@ -1,7 +1,9 @@
 .list {
   display: flex;
   flex-wrap: wrap;
-  gap: 32px 48px;
+  gap: 24px;
+  justify-content: center;
+  align-items: stretch;
 }
 
 .message {

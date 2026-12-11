@@ -8,7 +8,7 @@
   background-color: var(--color-white);
 }
 
-.imageWrap {
+.wrapper {
   position: relative;
   width: 244px;
   height: 268px;
@@ -24,7 +24,8 @@
   display: flex;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 24px;
+  min-height: 40px;
+  margin-bottom: -8px;
 }
 
 .title {
@@ -45,6 +46,8 @@
 .info {
   display: flex;
   flex-wrap: wrap;
+  flex-grow: 1;
+  align-content: flex-start;
   gap: 6px 0;
   padding: 8px;
   border-radius: 8px;
@@ -63,6 +66,7 @@
 .button {
   display: flex;
   justify-content: center;
+  margin-top: auto;
   padding: 12px 99px;
   border-radius: 12px;
   background-color: var(--color-light-blue);
