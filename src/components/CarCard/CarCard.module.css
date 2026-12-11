@@ -1,0 +1,78 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 276px;
+  padding: 16px;
+  gap: 24px;
+  border-radius: 16px;
+  background-color: var(--color-white);
+}
+
+.imageWrap {
+  position: relative;
+  width: 244px;
+  height: 268px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.image {
+  object-fit: cover;
+}
+
+.titleRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.accent {
+  color: var(--color-light-blue);
+}
+
+.price {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.25em; /* 125% */
+}
+
+.info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 0;
+  padding: 8px;
+  border-radius: 8px;
+  background-color: var(--color-gray-light);
+  font-size: 12px;
+  font-weight: 400;
+  color: #475467;
+}
+
+.info li:not(:last-child)::after {
+  content: "|";
+  margin: 0 8px;
+  color: var(--color-border);
+}
+
+.button {
+  display: flex;
+  justify-content: center;
+  padding: 12px 99px;
+  border-radius: 12px;
+  background-color: var(--color-light-blue);
+  color: var(--color-white);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+  transition: background-color 250ms linear;
+}
+
+.button:hover {
+  background-color: var(--color-dark-blue);
+}
