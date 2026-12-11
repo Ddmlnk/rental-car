@@ -3,6 +3,7 @@ import { getCars } from "@/services/cars";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import css from "./CatalogList.module.css";
 import CarCard from "../CarCard/CarCard";
+import Loader from "../Loader/Loader";
 export default function CatalogList() {
   const {
     data,
@@ -20,7 +21,7 @@ export default function CatalogList() {
   });
 
   const cars = data?.pages.flatMap((page) => page.cars) ?? [];
-  if (isLoading) return <p className={css.message}>Loading...</p>;
+  if (isLoading) return <Loader />;
   if (isError) return <p className={css.message}>Something went wrong</p>;
   return (
     <>
@@ -29,14 +30,15 @@ export default function CatalogList() {
           <CarCard key={car.id} car={car} />
         ))}
       </ul>
-      {hasNextPage && (
+      {isFetchingNextPage && <Loader />}
+      {hasNextPage && !isFetchingNextPage && (
         <button
           type="button"
           className={css.loadMore}
           onClick={() => fetchNextPage()}
           disabled={isFetchingNextPage}
         >
-          {isFetchingNextPage ? "Loading..." : "Load more"}
+          Load more
         </button>
       )}
     </>
