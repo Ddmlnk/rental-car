@@ -1,3 +1,4 @@
+"use client";
 import { getCars } from "@/services/cars";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import css from "./CatalogList.module.css";
@@ -12,7 +13,7 @@ export default function CatalogList() {
     isError,
   } = useInfiniteQuery({
     queryKey: ["cars"],
-    queryFn: ({ pageParam }) => getCars({ page: pageParam, limit: 12 }),
+    queryFn: ({ pageParam }) => getCars({ page: pageParam, perPage: 12 }),
     initialPageParam: 1,
     getNextPageParam: (lastPage) =>
       lastPage.page < lastPage.totalPages ? lastPage.page + 1 : undefined,

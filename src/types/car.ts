@@ -26,7 +26,7 @@ export interface CarsParams {
   minMileage?: number;
   maxMileage?: number;
   page?: number;
-  limit?: number;
+  perPage?: number;
 }
 
 export interface CarsResponse {
