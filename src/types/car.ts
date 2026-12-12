@@ -49,3 +49,5 @@ export interface BookingRequest {
   email: string;
   comment: string;
 }
+
+export type CarFilters = Omit<CarsParams, "page" | "perPage">;

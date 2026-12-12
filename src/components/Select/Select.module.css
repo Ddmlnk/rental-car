@@ -1,0 +1,73 @@
+.wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--color-gray);
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 204px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background-color: var(--color-gray-mid);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-black);
+  text-align: left;
+}
+
+.placeholder {
+  color: var(--color-black);
+}
+
+.value {
+  color: var(--color-black);
+}
+
+.list {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 10;
+  width: 100%;
+  max-height: 272px;
+  padding: 14px 8px 14px 18px;
+  overflow-y: auto;
+  border: 1px solid var(--color-gray-light);
+  border-radius: 12px;
+  background-color: var(--color-white);
+  box-shadow: 0 4px 36px rgba(0, 0, 0, 0.02);
+}
+
+.option,
+.optionActive {
+  display: block;
+  width: 100%;
+  padding: 6px 0;
+  font-size: 16px;
+  font-weight: 500;
+  text-align: left;
+  transition: color 250ms linear;
+}
+
+.option {
+  color: var(--color-gray);
+}
+
+.option:hover {
+  color: var(--color-black);
+}
+
+.optionActive {
+  color: var(--color-black);
+}
