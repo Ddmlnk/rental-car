@@ -22,7 +22,7 @@ export interface Car {
 
 export interface CarsParams {
   brand?: string;
-  rentalPrice?: number;
+  price?: number;
   minMileage?: number;
   maxMileage?: number;
   page?: number;
