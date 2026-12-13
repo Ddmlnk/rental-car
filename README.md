@@ -1,36 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# RentalCar
 
-## Getting Started
+Фронтенд вебзастосунку для компанії **RentalCar**, яка займається орендою автомобілів. Користувач може переглянути каталог авто, відфільтрувати його, відкрити сторінку окремого автомобіля й залишити заявку на оренду.
 
-First, run the development server:
+**Демо:** https://rental-car-eta-ten.vercel.app/
+
+## Основні функції
+
+- **Головна сторінка** з hero-секцією та кнопкою **View Catalog**, яка веде в каталог.
+- **Каталог автомобілів**:
+  - список авто;
+  - фільтрація за брендом, ціною за годину та пробігом (від / до);
+  - пагінація у форматі **Load more** з урахуванням активних фільтрів;
+  - стани завантаження та «No cars found».
+- **Сторінка автомобіля**:
+  - фото, опис, умови оренди, характеристики та опції;
+  - форма оренди з валідацією;
+  - відправка заявки і нотифікація про успішну оренду.
+
+## Технології
+
+- [Next.js](https://nextjs.org/) (App Router) + TypeScript
+- [TanStack Query](https://tanstack.com/query)
+- [Axios](https://axios-http.com/)
+- [Formik](https://formik.org/) + [Yup](https://github.com/jquense/yup)
+- [React Hot Toast](https://react-hot-toast.com/)
+- [React Icons](https://react-icons.github.io/react-icons/)
+- CSS Modules
+
+Бекенд: [car-rental-api.goit.study](https://car-rental-api.goit.study/api-docs/)
+
+## Встановлення та запуск
+
+Потрібен Node.js 20 або новіший.
 
 ```bash
+git clone https://github.com/Ddmlnk/rental-car.git
+cd rental-car
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Після запуску відкрий [http://localhost:3000]
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Інші команди:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build   # production-збірка
+npm run start   # запуск production-збірки
+npm run lint    # перевірка ESLint
+```
 
-## Learn More
+## Використання
 
-To learn more about Next.js, take a look at the following resources:
+1. На головній сторінці натисни **View Catalog**.
+2. У каталозі обери бренд, ціну та/або пробіг і натисни **Search**.
+3. Натисни **Load more**, щоб довантажити ще авто.
+4. Натисни **Read more** на картці. Сторінка авто відкриється в новій вкладці.
+5. Заповни форму **Book your car now** і натисни **Send**.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Структура проєкту
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/
+├── app/            # сторінки (App Router): /, /catalog, /catalog/[carId]
+├── components/     # UI-компоненти
+├── services/       # запити до API
+└── types/          # TypeScript-типи
+```
 
-## Deploy on Vercel
+## Автор
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**Дмитро Миленький**
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- GitHub: [@Ddmlnk](https://github.com/Ddmlnk)
