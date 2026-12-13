@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import Image from "next/image";
 import CarDetails from "@/components/CarDetails/CarDetails";
 import BookingForm from "@/components/BookingForm/BookingForm";
@@ -13,7 +14,11 @@ export async function generateMetadata({
   params,
 }: CarPageProps): Promise<Metadata> {
   const { carId } = await params;
-  const car = await getCarById(carId);
+  const car = await getCarById(carId).catch(() => null);
+
+  if (!car) {
+    return { title: "RentalCar — Car not found" };
+  }
 
   return {
     title: `RentalCar — ${car.brand} ${car.model}, ${car.year}`,
@@ -23,7 +28,11 @@ export async function generateMetadata({
 
 export default async function CarPage({ params }: CarPageProps) {
   const { carId } = await params;
-  const car = await getCarById(carId);
+  const car = await getCarById(carId).catch(() => null);
+
+  if (!car) {
+    notFound();
+  }
 
   return (
     <main className={css.section}>
