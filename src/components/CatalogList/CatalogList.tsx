@@ -1,37 +1,38 @@
 "use client";
 
 import { useState } from "react";
-import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
+import {
+  keepPreviousData,
+  useInfiniteQuery,
+  useQuery,
+} from "@tanstack/react-query";
 import CarCard from "@/components/CarCard/CarCard";
 import Filters from "@/components/Filters/Filters";
-import Loader from "@/components/Loader/Loader";
+import LoadingOverlay from "@/components/LoadingOverlay/LoadingOverlay";
+import NoCarsFound from "@/components/NoCarsFound/NoCarsFound";
 import { getCars, getFilters } from "@/services/cars";
 import { CarFilters } from "@/types/car";
 import css from "./CatalogList.module.css";
 
 export default function CatalogList() {
   const [filters, setFilters] = useState<CarFilters>({});
+  const [filtersKey, setFiltersKey] = useState(0);
 
   const { data: filtersData } = useQuery({
     queryKey: ["filters"],
     queryFn: getFilters,
   });
 
-  const {
-    data,
-    fetchNextPage,
-    hasNextPage,
-    isFetchingNextPage,
-    isLoading,
-    isError,
-  } = useInfiniteQuery({
-    queryKey: ["cars", filters],
-    queryFn: ({ pageParam }) =>
-      getCars({ ...filters, page: pageParam, perPage: 12 }),
-    initialPageParam: 1,
-    getNextPageParam: (lastPage) =>
-      lastPage.page < lastPage.totalPages ? lastPage.page + 1 : undefined,
-  });
+  const { data, fetchNextPage, hasNextPage, isFetching, isError } =
+    useInfiniteQuery({
+      queryKey: ["cars", filters],
+      queryFn: ({ pageParam }) =>
+        getCars({ ...filters, page: pageParam, perPage: 12 }),
+      initialPageParam: 1,
+      getNextPageParam: (lastPage) =>
+        lastPage.page < lastPage.totalPages ? lastPage.page + 1 : undefined,
+      placeholderData: keepPreviousData,
+    });
 
   const cars = data?.pages.flatMap((page) => page.cars) ?? [];
 
@@ -47,31 +48,48 @@ export default function CatalogList() {
       )
     : [];
 
+  const handleReset = () => {
+    setFilters({});
+    setFiltersKey((prev) => prev + 1);
+  };
+
+  const isEmpty = !isFetching && !isError && cars.length === 0;
+
   return (
     <>
-      <Filters brands={brands} prices={prices} onSearch={setFilters} />
+      <Filters
+        key={filtersKey}
+        brands={brands}
+        prices={prices}
+        onSearch={setFilters}
+        onReset={handleReset}
+      />
 
-      {isLoading && <Loader />}
       {isError && <p className={css.message}>Something went wrong</p>}
-      {!isLoading && !isError && cars.length === 0 && (
-        <p className={css.message}>No cars found</p>
-      )}
 
-      <ul className={css.list}>
-        {cars.map((car) => (
-          <CarCard key={car.id} car={car} />
-        ))}
-      </ul>
+      {isEmpty ? (
+        <NoCarsFound onReset={handleReset} />
+      ) : (
+        <div className={css.content}>
+          <ul className={css.list}>
+            {cars.map((car, index) => (
+              <CarCard key={car.id} car={car} isAboveFold={index < 4} />
+            ))}
+          </ul>
 
-      {isFetchingNextPage && <Loader />}
-      {hasNextPage && !isFetchingNextPage && (
-        <button
-          type="button"
-          className={css.loadMore}
-          onClick={() => fetchNextPage()}
-        >
-          Load more
-        </button>
+          {hasNextPage && (
+            <button
+              type="button"
+              className={css.loadMore}
+              onClick={() => fetchNextPage()}
+              disabled={isFetching}
+            >
+              Load more
+            </button>
+          )}
+
+          {isFetching && <LoadingOverlay />}
+        </div>
       )}
     </>
   );

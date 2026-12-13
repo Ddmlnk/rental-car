@@ -9,12 +9,18 @@ interface FiltersProps {
   brands: string[];
   prices: string[];
   onSearch: (filters: CarFilters) => void;
+  onReset: () => void;
 }
 
 const digitsOnly = (value: string) => value.replace(/\D/g, "");
 const toNumber = (value: string) => (value ? Number(value) : undefined);
 
-export default function Filters({ brands, prices, onSearch }: FiltersProps) {
+export default function Filters({
+  brands,
+  prices,
+  onSearch,
+  onReset,
+}: FiltersProps) {
   const [brand, setBrand] = useState("");
   const [price, setPrice] = useState("");
   const [minMileage, setMinMileage] = useState("");
@@ -75,9 +81,14 @@ export default function Filters({ brands, prices, onSearch }: FiltersProps) {
         </div>
       </div>
 
-      <button type="submit" className={css.button}>
-        Search
-      </button>
+      <div className={css.actions}>
+        <button type="submit" className={css.button}>
+          Search
+        </button>
+        <button type="button" className={css.clearButton} onClick={onReset}>
+          Clear filters
+        </button>
+      </div>
     </form>
   );
 }
