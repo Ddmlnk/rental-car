@@ -1,0 +1,53 @@
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background-color: rgba(245, 245, 245, 0.7);
+  backdrop-filter: blur(2px);
+}
+
+.card {
+  position: sticky;
+  top: calc(50vh - 144px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 543px;
+  margin-top: 120px;
+  padding: 48px 96px;
+  border-radius: 16px;
+  background-color: var(--color-white);
+  text-align: center;
+}
+
+.spinner {
+  width: 72px;
+  height: 72px;
+  margin-bottom: 32px;
+  border: 6px solid var(--color-gray-mid);
+  border-top-color: var(--color-light-blue);
+  border-radius: 50%;
+  animation: spin 900ms linear infinite;
+}
+
+.title {
+  margin-bottom: 16px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.33;
+}
+
+.text {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
