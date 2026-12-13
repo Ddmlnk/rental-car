@@ -9,7 +9,7 @@ export default function NoCarsFound({ onReset }: NoCarsFoundProps) {
   return (
     <div className={css.wrapper}>
       <Image
-        src="/images/no-cars.png"
+        src="/images/no-cars.jpg"
         alt="Magnifying glass over a car outline"
         width={414}
         height={388}
