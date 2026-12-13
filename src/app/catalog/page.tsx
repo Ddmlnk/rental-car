@@ -8,8 +8,9 @@ export const metadata: Metadata = {
 
 export default function CatalogPage() {
   return (
-    <section className={css.section}>
+    <main className={css.section}>
+      <h1 className={css.visuallyHidden}>Car catalog</h1>
       <CatalogList />
-    </section>
+    </main>
   );
 }

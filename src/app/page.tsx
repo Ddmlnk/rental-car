@@ -9,16 +9,18 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <section className={css.hero}>
-      <div className={css.content}>
-        <h1 className={css.pageTitle}>Find your perfect rental car</h1>
-        <p className={css.pageText}>
-          Reliable and budget-friendly rentals for any journey
-        </p>
-        <Link href="/catalog" className={css.catalogBtn}>
-          View Catalog
-        </Link>
-      </div>
-    </section>
+    <main>
+      <section className={css.hero}>
+        <div className={css.content}>
+          <h1 className={css.pageTitle}>Find your perfect rental car</h1>
+          <p className={css.pageText}>
+            Reliable and budget-friendly rentals for any journey
+          </p>
+          <Link href="/catalog" className={css.catalogBtn}>
+            View Catalog
+          </Link>
+        </div>
+      </section>
+    </main>
   );
 }
