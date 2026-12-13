@@ -53,7 +53,7 @@ export default function Select({
         <span className={value ? css.value : css.placeholder}>
           {displayValue || placeholder}
         </span>
-        {isOpen ? <FiChevronUp size={20} /> : <FiChevronDown size={20} />}
+        {isOpen ? <FiChevronUp size={16} /> : <FiChevronDown size={16} />}
       </button>
 
       {isOpen && (
