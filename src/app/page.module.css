@@ -1,8 +1,10 @@
 .hero {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
+  height: 700px;
   min-height: calc(100vh - 69px);
+  padding-bottom: 60px;
   background-image:
     linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
     url("/images/hero.jpg");
@@ -26,17 +28,18 @@
 .pageText {
   font-size: 24px;
   font-weight: 600;
-  line-height: 1.3;
+  line-height: 1.33;
 }
 .catalogBtn {
-  margin-top: 40px;
-  padding: 12px 88px;
+  width: 276px;
+  margin-top: 24px;
+  padding: 12px;
   border-radius: 12px;
   background-color: var(--color-light-blue);
   color: var(--color-white);
   font-size: 16px;
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.25;
   transition: background-color 250ms linear;
 }
 
