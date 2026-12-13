@@ -5,9 +5,10 @@ import Link from "next/link";
 
 interface CarCardProps {
   car: Car;
+  isAboveFold?: boolean;
 }
 
-export default function CarCard({ car }: CarCardProps) {
+export default function CarCard({ car, isAboveFold }: CarCardProps) {
   return (
     <li className={css.card}>
       <div className={css.wrapper}>
@@ -16,6 +17,7 @@ export default function CarCard({ car }: CarCardProps) {
           alt={`${car.brand} ${car.model}`}
           fill
           sizes="244px"
+          loading={isAboveFold ? "eager" : "lazy"}
           className={css.image}
         />
       </div>
@@ -26,13 +28,17 @@ export default function CarCard({ car }: CarCardProps) {
         </h2>
         <p className={css.price}>${car.rentalPrice}</p>
       </div>
-      <ul className={css.info}>
-        <li>{car.location.city}</li>
-        <li>{car.location.country}</li>
-        <li>{car.rentalCompany}</li>
-        <li>{car.type}</li>
-        <li>{car.mileage} km</li>
-      </ul>
+      <div className={css.info}>
+        <ul className={css.infoRow}>
+          <li>{car.location.city}</li>
+          <li>{car.location.country}</li>
+          <li>{car.rentalCompany}</li>
+        </ul>
+        <ul className={css.infoRow}>
+          <li>{car.type}</li>
+          <li>{car.mileage.toLocaleString("uk-UA")} km</li>
+        </ul>
+      </div>
       <Link
         href={`/catalog/${car.id}`}
         target="_blank"

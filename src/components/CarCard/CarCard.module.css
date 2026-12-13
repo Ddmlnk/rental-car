@@ -3,7 +3,6 @@
   flex-direction: column;
   width: 276px;
   padding: 16px;
-  gap: 24px;
   border-radius: 16px;
   background-color: var(--color-white);
 }
@@ -12,6 +11,7 @@
   position: relative;
   width: 244px;
   height: 268px;
+  margin-bottom: 16px;
   border-radius: 12px;
   overflow: hidden;
 }
@@ -24,8 +24,7 @@
   display: flex;
   justify-content: space-between;
   gap: 8px;
-  min-height: 40px;
-  margin-bottom: -8px;
+  margin-bottom: 8px;
 }
 
 .title {
@@ -40,26 +39,31 @@
 .price {
   font-size: 16px;
   font-weight: 500;
-  line-height: 1.25em; /* 125% */
+  line-height: 1.25;
 }
 
 .info {
   display: flex;
-  flex-wrap: wrap;
-  flex-grow: 1;
-  align-content: flex-start;
-  gap: 6px 0;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 24px;
   padding: 8px;
   border-radius: 8px;
   background-color: var(--color-gray-light);
   font-size: 12px;
   font-weight: 400;
+  line-height: 1.33;
   color: #475467;
 }
 
-.info li:not(:last-child)::after {
+.infoRow {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.infoRow li:not(:last-child)::after {
   content: "|";
-  margin: 0 8px;
+  margin: 0 6px;
   color: var(--color-border);
 }
 
@@ -67,7 +71,7 @@
   display: flex;
   justify-content: center;
   margin-top: auto;
-  padding: 12px 99px;
+  padding: 12px;
   border-radius: 12px;
   background-color: var(--color-light-blue);
   color: var(--color-white);
